@@ -10,8 +10,10 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "pnpm lint:js && pnpm lint:css",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"**/*.css\" --ignore-path .gitignore --allow-empty-input",
+    "lint:fix": "pnpm lint:js --fix && pnpm lint:css --fix",
     "typecheck": "pnpm -r --if-present run typecheck",
     "check": "pnpm lint && pnpm typecheck && pnpm format:check"
   },
@@ -19,6 +21,9 @@
     "@agc/eslint-config": "workspace:*",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
+    "stylelint": "^18.3.0",
+    "stylelint-config-recess-order": "^7.10.2",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "catalog:"
   }
 }
