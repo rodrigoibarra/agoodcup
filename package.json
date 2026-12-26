@@ -1,8 +1,8 @@
 {
   "name": "agoodcup",
+  "type": "module",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=22.13.0"
@@ -10,10 +10,14 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "typecheck": "pnpm -r --if-present run typecheck",
-    "check": "pnpm format:check && pnpm typecheck"
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check"
   },
   "devDependencies": {
+    "@agc/eslint-config": "workspace:*",
+    "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "typescript": "catalog:"
   }
