@@ -8,6 +8,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "prepare": "lefthook install",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "pnpm lint:js && pnpm lint:css",
@@ -19,7 +20,10 @@
   },
   "devDependencies": {
     "@agc/eslint-config": "workspace:*",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "eslint": "^10.17.0",
+    "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
     "stylelint": "^18.3.0",
     "stylelint-config-recess-order": "^7.10.2",
