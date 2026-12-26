@@ -1,0 +1,24 @@
+pre-commit:
+  piped: true
+  jobs:
+    - name: eslint
+      glob: '*.{js,ts,tsx,json,md,yml,yaml}'
+      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
+      stage_fixed: true
+    - name: stylelint
+      glob: '*.css'
+      run: pnpm exec stylelint --fix --ignore-path .gitignore --allow-empty-input {staged_files}
+      stage_fixed: true
+    - name: prettier
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: branch name
+      run: node scripts/check-branch-name.js
