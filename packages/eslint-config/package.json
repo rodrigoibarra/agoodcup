@@ -1,0 +1,14 @@
+{
+  "name": "@agc/eslint-config",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "exports": "./index.js",
+  "peerDependencies": {
+    "eslint": "^10.0.0"
+  },
+  "dependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "eslint-config-prettier": "^10.2.0"
+  }
+}
