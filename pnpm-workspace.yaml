@@ -1,3 +1,8 @@
 packages:
   - apps/*
   - packages/*
+
+  # Shared versions. Use "catalog:" in a package.json instead of a number.
+catalog:
+  # Stay on 6.0: typescript-eslint does not support 7 yet
+  typescript: ~6.0.3
